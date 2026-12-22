@@ -1,0 +1,307 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | {{ company.name }} Portal{% endblock %}
+{% block body_class %}dashboard-page{% endblock %}
+
+{% block content %}
+<div class="portal-layout">
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo-box">
+        <img src="{{ url_for('static', filename='images/company_logo.png') }}" alt="{{ company.name }} Logo">
+      </div>
+      <div class="sidebar-brand-text">
+        <span class="sidebar-company-top">UNIQUE</span>
+        <span class="sidebar-company-bottom">FABRICATORS</span>
+      </div>
+      <button type="button" class="sidebar-close" id="sidebarClose" aria-label="Close navigation menu">&times;</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-section-label">Navigation</p>
+      <a href="{{ url_for('dashboard') }}" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a href="#company-overview" class="nav-item" data-section-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9v.01"/><path d="M9 12v.01"/><path d="M9 15v.01"/><path d="M9 18v.01"/></svg>
+        <span>Company Overview</span>
+      </a>
+      <a href="#our-services" class="nav-item" data-section-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span>Our Services</span>
+      </a>
+      <a href="#projects-gallery" class="nav-item" data-section-link>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span>Projects</span>
+      </a>
+
+      <p class="sidebar-section-label">Account</p>
+      <a href="{{ url_for('profile') }}" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>My Profile</span>
+      </a>
+      <form method="POST" action="{{ url_for('logout') }}" class="sidebar-logout-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="nav-item nav-item-logout">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+      </form>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user-chip">
+        <span class="avatar-circle">{{ user.initials }}</span>
+        <div class="sidebar-user-meta">
+          <strong>{{ user.full_name }}</strong>
+          <span>{{ user.email }}</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="portal-main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-brand-mobile">
+          <img src="{{ url_for('static', filename='images/company_logo.png') }}" alt="{{ company.name }}">
+          <span>{{ company.name }}</span>
+        </div>
+        <div class="topbar-greeting">
+          <span class="greeting-label">Welcome back,</span>
+          <strong class="greeting-name">{{ user.full_name }}</strong>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <a href="{{ url_for('profile') }}" class="profile-pill" title="View My Profile">
+          <span class="avatar-circle avatar-sm">{{ user.initials }}</span>
+          <span class="profile-pill-label">My Profile</span>
+        </a>
+        <form method="POST" action="{{ url_for('logout') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button type="submit" class="btn btn-logout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Logout</span>
+          </button>
+        </form>
+      </div>
+    </header>
+
+    <main class="dashboard-content">
+      <section class="hero-banner" aria-labelledby="welcome-heading">
+        <div class="hero-banner-bg" style="background-image: url('{{ url_for('static', filename='images/factory.jpg') }}');" aria-hidden="true"></div>
+        <div class="hero-banner-overlay" aria-hidden="true"></div>
+        <div class="hero-banner-body">
+          <span class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            {{ company.name }} &bull; Coimbatore, India
+          </span>
+          <h1 id="welcome-heading">Welcome to Unique Fabricators</h1>
+          <p>{{ company.short_tagline }}</p>
+          <div class="hero-actions">
+            <a href="#our-services" class="btn btn-cyan">Explore Our Services</a>
+            <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+              Official Website
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-cards-grid" aria-label="Company highlights">
+        <article class="info-card">
+          <div class="info-card-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          </div>
+          <h3>Company Overview</h3>
+          <p>Structural fabrication specialists supporting industrial, institutional, commercial, and hospital construction patterns with engineering precision.</p>
+          <a href="#company-overview" class="card-link">Read overview &rarr;</a>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon icon-cyan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </div>
+          <h3>Our Services</h3>
+          <p>Structural Fabrication, Design &amp; Engineering, Industrial Projects, Process Management, Installation Services, and Quality Assurance.</p>
+          <a href="#our-services" class="card-link">View all 6 services &rarr;</a>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon icon-navy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          </div>
+          <h3>Our Projects</h3>
+          <p>Explore our industrial fabrication capabilities and focus areas spanning South India across varied structural steel frameworks.</p>
+          <a href="#projects-gallery" class="card-link">Open gallery &rarr;</a>
+        </article>
+
+        <article class="info-card">
+          <div class="info-card-icon icon-blue">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+          </div>
+          <h3>Our Expertise</h3>
+          <p>Dedicated focus on structural engineering, quality standards, responsive customer service, and disciplined project execution.</p>
+          <a href="#our-expertise" class="card-link">See core pillars &rarr;</a>
+        </article>
+      </section>
+
+      <div class="split-section" id="company-overview">
+        <section class="panel company-intro-panel">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">About the Company</span>
+              <h2>Company Introduction</h2>
+            </div>
+          </div>
+          <p class="lead-copy">{{ company.description }}</p>
+          <blockquote class="brand-quote">
+            &ldquo;{{ company.tagline }}&rdquo;
+          </blockquote>
+          <div class="contact-meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">Headquarters</span>
+              <span class="meta-value">{{ company.address }}</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Direct Contact</span>
+              <span class="meta-value">{{ company.phone }}<br>{{ company.email }}</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel account-panel" aria-labelledby="account-heading">
+          <div class="panel-header">
+            <div>
+              <span class="section-eyebrow">Authenticated Session</span>
+              <h2 id="account-heading">Your Account</h2>
+            </div>
+            <span class="status-badge">Active</span>
+          </div>
+          <div class="account-summary-header">
+            <span class="avatar-circle avatar-lg">{{ user.initials }}</span>
+            <div>
+              <strong>{{ user.full_name }}</strong>
+              <span>Portal Member</span>
+            </div>
+          </div>
+          <dl class="account-details">
+            <div>
+              <dt>Registered Email</dt>
+              <dd>{{ user.email }}</dd>
+            </div>
+            <div>
+              <dt>Account Created</dt>
+              <dd>{{ user.created_at_formatted }}</dd>
+            </div>
+            <div>
+              <dt>Account ID</dt>
+              <dd>UF-{{ '%04d'|format(user.id) }}</dd>
+            </div>
+          </dl>
+          <a href="{{ url_for('profile') }}" class="btn btn-outline btn-block">Manage Profile &amp; Security</a>
+        </section>
+      </div>
+
+      <section class="panel" id="our-services">
+        <div class="panel-header">
+          <div>
+            <span class="section-eyebrow">Capabilities</span>
+            <h2>Our Services</h2>
+          </div>
+          <span class="panel-subtitle">Integrated structural fabrication solutions from design to installation</span>
+        </div>
+        <div class="services-grid">
+          {% for service in services %}
+            <article class="service-card">
+              <div class="service-card-top">
+                <span class="service-icon" aria-hidden="true">
+                  {% if service.icon == 'beam' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 19h16"/><path d="M12 5v14"/><path d="M7 5l5 7 5-7"/><path d="M7 19l5-7 5 7"/></svg>
+                  {% elif service.icon == 'drafting' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                  {% elif service.icon == 'factory' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1"/><path d="M12 18h1"/><path d="M7 18h1"/></svg>
+                  {% elif service.icon == 'workflow' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"/><rect x="15" y="3" width="6" height="6" rx="1"/><rect x="9" y="15" width="6" height="6" rx="1"/><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"/><path d="M12 13v2"/></svg>
+                  {% elif service.icon == 'crane' %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h16"/><path d="M8 21V6l12 3"/><path d="M8 6L4 9"/><path d="M18 8.5V14"/><path d="M16 14h4v3h-4z"/></svg>
+                  {% else %}
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  {% endif %}
+                </span>
+                <span class="service-tag">{{ service.category }}</span>
+              </div>
+              <h3>{{ service.title }}</h3>
+              <p>{{ service.description }}</p>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="panel" id="projects-gallery">
+        <div class="panel-header">
+          <div>
+            <span class="section-eyebrow">Industrial Capabilities</span>
+            <h2>Projects &amp; Fabrication Gallery</h2>
+          </div>
+          <span class="panel-subtitle">Representative structural fabrication disciplines</span>
+        </div>
+        <div class="gallery-grid">
+          {% for item in gallery_items %}
+            <figure class="gallery-card">
+              <div class="gallery-image-wrap">
+                <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.alt }}" loading="lazy">
+                <span class="gallery-badge">{{ item.scope }}</span>
+              </div>
+              <figcaption>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.summary }}</p>
+              </figcaption>
+            </figure>
+          {% endfor %}
+        </div>
+        <p class="gallery-note">
+          Representative industrial photography shown for visual overview. For verified project references and inquiries, visit
+          <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">uniquefabricators.in</a>.
+        </p>
+      </section>
+
+      <section class="panel expertise-panel" id="our-expertise">
+        <div class="panel-header">
+          <div>
+            <span class="section-eyebrow">Why Choose Us</span>
+            <h2>Our Expertise</h2>
+          </div>
+        </div>
+        <div class="expertise-grid">
+          {% for pillar in expertise_pillars %}
+            <div class="expertise-item">
+              <span class="expertise-index">0{{ loop.index }}</span>
+              <h3>{{ pillar.title }}</h3>
+              <p>{{ pillar.description }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <footer class="portal-footer">
+        <div>
+          <strong>{{ company.name }}</strong> &mdash; {{ company.short_tagline }}
+        </div>
+        <div class="footer-links">
+          <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer">Official Website</a>
+          <a href="mailto:{{ company.email }}">{{ company.email }}</a>
+          <span>&copy; {{ current_year }}</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+</div>
+{% endblock %}

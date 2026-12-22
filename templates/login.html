@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Sign In | {{ company.name }} Portal{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-shell">
+  <div class="auth-backdrop" style="background-image: url('{{ url_for('static', filename='images/factory.jpg') }}');" aria-hidden="true"></div>
+  <div class="auth-overlay" aria-hidden="true"></div>
+
+  <main class="auth-container">
+    <section class="auth-brand-panel" aria-label="Company overview">
+      <div class="brand-badge">
+        <span class="brand-badge-dot"></span>
+        Official Company Portal
+      </div>
+      <div class="auth-hero-lockup">
+        <div class="logo-frame logo-frame-hero">
+          <img src="{{ url_for('static', filename='images/company_logo.png') }}" alt="{{ company.name }} Logo">
+        </div>
+        <div>
+          <p class="auth-hero-kicker">Structural Engineering &amp; Fabrication</p>
+          <h2 class="auth-hero-title">UNIQUE <span>FABRICATORS</span></h2>
+        </div>
+      </div>
+      <p class="auth-hero-quote">&ldquo;{{ company.tagline }}&rdquo;</p>
+      <div class="auth-highlights">
+        <div class="auth-highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <div>
+            <strong>Structural Fabrication</strong>
+            <span>Tailored solutions for complex construction patterns</span>
+          </div>
+        </div>
+        <div class="auth-highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </span>
+          <div>
+            <strong>Quality &amp; Engineering Focus</strong>
+            <span>Process management and dedicated quality assurance</span>
+          </div>
+        </div>
+        <div class="auth-highlight-item">
+          <span class="highlight-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </span>
+          <div>
+            <strong>Coimbatore, Tamil Nadu</strong>
+            <span>Serving industrial &amp; commercial projects across South India</span>
+          </div>
+        </div>
+      </div>
+      <div class="auth-panel-footer">
+        <a href="{{ company.website }}" target="_blank" rel="noopener noreferrer" class="auth-site-link">
+          Visit uniquefabricators.in
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-card-header">
+        <div class="auth-card-brand">
+          <img src="{{ url_for('static', filename='images/company_logo.png') }}" alt="{{ company.name }} Logo" class="auth-card-logo">
+          <span class="auth-card-company">UNIQUE <span>FABRICATORS</span></span>
+        </div>
+        <h1 id="login-heading">Welcome Back</h1>
+        <p class="auth-subtitle">Access your Unique Fabricators account.</p>
+      </div>
+
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <div class="inline-alerts" role="alert">
+            {% for category, message in messages %}
+              <div class="inline-alert inline-alert-{{ category }}">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form method="POST" action="{{ url_for('login') }}" class="auth-form" id="loginForm" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        {% if next_url %}
+          <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="{{ entered_email }}"
+              placeholder="name@company.com"
+              autocomplete="email"
+              required
+            >
+          </div>
+          <span class="field-error" id="emailError" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </span>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="toggle-password" data-target="password" aria-label="Show password">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+            </button>
+          </div>
+          <span class="field-error" id="passwordError" aria-live="polite"></span>
+        </div>
+
+        <div class="form-row-between">
+          <label class="checkbox-label">
+            <input type="checkbox" name="remember" id="remember" {% if remember_checked %}checked{% endif %}>
+            <span>Remember Me</span>
+          </label>
+          <a href="{{ url_for('forgot_password') }}" class="text-link">Forgot Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="loginSubmitBtn">
+          <span>Login to Portal</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </form>
+
+      <div class="auth-divider"><span>New to Unique Fabricators?</span></div>
+
+      <a href="{{ url_for('register') }}" class="btn btn-outline btn-block">Create New Account</a>
+
+      <p class="auth-footer-note">
+        &copy; {{ current_year }} {{ company.name }}. Protected corporate portal.
+      </p>
+    </section>
+  </main>
+</div>
+{% endblock %}
